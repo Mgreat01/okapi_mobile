@@ -5,7 +5,7 @@ import 'package:okapi_zando/module/auth/login_page.dart';
 
 class AppRoutes {
   static const String login = '/login';
-  static const String home = '/home';
+  static  String home = '/home';
 
 
   static final pages = [
@@ -16,8 +16,16 @@ class AppRoutes {
     ),
     GetPage(
       name: home,
-      page: () => const Scaffold(
-        body: Center(child: Text("Bienvenue sur Kapi Zando")),
+      page: () =>  Scaffold(
+        appBar: AppBar(
+          title: Text("Accueil"),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => Get.back(),
+          ),
+
+        ),
+        body: Center(child: Text("Bienvenue sur oKapi Zando")),
       ),
     ),
   ];
