@@ -10,7 +10,7 @@ void main() async {
   final storage = StorageService();
   String? token = await storage.getToken();
 
-  String initialRoute = (token != null) ? AppRoutes.home : AppRoutes.login;
+  String initialRoute = (token != null) ? AppRoutes.login : AppRoutes.login;
 
   runApp(OkapiZandoApp(initialRoute: initialRoute));
 }

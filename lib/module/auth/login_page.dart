@@ -30,7 +30,7 @@ class LoginPage extends GetView<LoginController> {
                 Icon(Icons.shopping_cart_outlined, size: 40, color: Color(0xFF0097B2)),
                 SizedBox(width: 8),
                 Text(
-                  "KAPI ZANDO",
+                  "OKAPI ZANDO",
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -314,7 +314,7 @@ class LoginPage extends GetView<LoginController> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.g_mobiledata, color: Colors.red, size: 30), // Icône Google alternative
+          const Icon(Icons.g_mobiledata, color: Colors.red, size: 30),
           const SizedBox(width: 8),
           Text(
             controller.state.isRegisterMode.value ? "S'inscrire avec Google" : "Se connecter avec Google",

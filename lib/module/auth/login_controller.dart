@@ -68,9 +68,9 @@ class LoginController extends GetxController {
         user = await authService.login(email, password);
       }
 
-      if (user != null && user.token != null) {
-        Get.offAllNamed('/home');
-      }
+      // if (user != null && user.token != null) {
+      //   Get.offAllNamed('/home');
+      // }
     } finally {
       state.isLoading.value = false;
     }
