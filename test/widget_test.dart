@@ -7,13 +7,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:okapi_zando/core/utils/app_routes.dart';
 
 import 'package:okapi_zando/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const OkapiZandoApp());
+    await tester.pumpWidget(const OkapiZandoApp(initialRoute: AppRoutes.login));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

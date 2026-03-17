@@ -1,65 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:get/get.dart';
+import 'package:okapi_zando/di/services/storage_service.dart';
+import 'core/utils/app_routes.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
+  final storage = StorageService();
+  String? token = await storage.getToken();
+
+  String initialRoute = (token != null) ? AppRoutes.home : AppRoutes.login;
+
+  runApp(OkapiZandoApp(initialRoute: initialRoute));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class OkapiZandoApp extends StatelessWidget {
+  final String initialRoute;
+  const OkapiZandoApp({super.key, required this.initialRoute});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Base App',
+    return GetMaterialApp(
+      title: 'Kapi Zando',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        primaryColor: const Color(0xFF0097B2),
+        useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Accueil Flutter'),
-    );
-  }
-}
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('Tu as appuyé sur le bouton :'),
-            Text(
-              '$_counter fois',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Incrémenter',
-        child: const Icon(Icons.add),
-      ),
+      initialRoute: initialRoute,
+      getPages: AppRoutes.pages,
     );
   }
 }
