@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:okapi_zando/module/auth/auth_binding.dart';
 import 'package:okapi_zando/module/auth/login_page.dart';
+import 'package:okapi_zando/module/profil/profil.dart';
 
 class AppRoutes {
   static const String login = '/login';
@@ -27,6 +28,10 @@ class AppRoutes {
         ),
         body: Center(child: Text("Bienvenue sur oKapi Zando")),
       ),
+    ),
+    GetPage(
+      name: '/profil',
+      page: () =>  ProfilPage(),
     ),
   ];
 }

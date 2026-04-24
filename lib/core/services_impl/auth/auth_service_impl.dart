@@ -24,12 +24,11 @@ class AuthServiceImpl extends GetxService implements AuthService {
 
       if (response.statusCode == 200) {
         final token = response.data['token'];
+        final user = UserModel.fromJson(response.data['user'], token: token);
         await _storage.saveToken(token);
+        await _storage.saveUser(user);
 
-        return UserModel.fromJson(
-            response.data['user'],
-            token: token
-        );
+        return user;
       }
     } on d.DioException catch (e) {
       _handleError(e);

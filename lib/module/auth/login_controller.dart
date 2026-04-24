@@ -5,8 +5,11 @@ import '../../../core/services/auth/auth_service.dart';
 import '../../../core/models/user_model.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../di/services/storage_service.dart';
+
 class LoginController extends GetxController {
   final AuthService authService = Get.find<AuthService>();
+  final StorageService _storage = StorageService();
   final state = LoginState();
 
   final emailController = TextEditingController();
@@ -68,12 +71,17 @@ class LoginController extends GetxController {
         user = await authService.login(email, password);
       }
 
-      // if (user != null && user.token != null) {
-      //   Get.offAllNamed('/home');
-      // }
+      if (user != null && user.token != null) {
+        Get.offAllNamed('/profil');
+      }
     } finally {
       state.isLoading.value = false;
     }
+  }
+
+  Future<void> logout() async {
+    await _storage.clearAuthData();
+    Get.offAllNamed('/login');
   }
 
   void _showError(String msg) {
